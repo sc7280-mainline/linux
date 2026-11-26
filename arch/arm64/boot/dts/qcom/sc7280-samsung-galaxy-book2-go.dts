@@ -320,6 +320,10 @@
 	//firmware-name = "qcom/sc7280/galaxybook2go/qcdxkmsuc7280.mbn";
 };
 
+// based on EmuEC.sys
+// s2mm006
+// PS8743B
+
 &i2c0 {
 	clock-frequency = <400000>;
 
@@ -351,6 +355,8 @@
 	status = "okay";
 
 	// i2cdetect shows 0x31, 0x32, 0x33, 0x34, 0x49
+
+	/* Samsung S2MM006 PDIC @ 0x33 ? */
 };
 
 // \\_SB.I2C3 -- has SAMM0210 at 0x20 (SAR2) & 0x21 (SAR3) with interrupt
@@ -362,6 +368,16 @@
 	// i2cdetect shows 0x20, 0x21
 };
 
+// I2C4 - EMEC @ 0x33 and 0x14
+&i2c3 {
+	status = "okay";
+
+	// i2cdetect shows ???
+
+	/* Samsung S2MM006 PDIC @ 0x33 ? */
+};
+
+
 // \\_SB.I2C5 -- has SAMM0214 / ACC1 at 0x1d with interrupt
 // https://treexy.com/products/driver-fusion/database/sensors/samsung/lis2dlc12-accelerometer-device/
 // LIS2DLC12 Accelerometer
@@ -369,6 +385,15 @@
 	status = "okay";
 
 	// i2cdetect shows 0x1d
+};
+
+// I2C9 - EMEC @ 0x10
+&i2c8 {
+	status = "okay";
+
+	// i2cdetect shows ???
+
+	/* Parade PS8743B @ 0x10 ? */
 };
 
 // \\_SB.IC10 -- has SAMM0210 / SAR1 device on 0x20 with interrupt
@@ -382,8 +407,10 @@
 // \\_SB.IC11 i2c10 0x76 maybe also 0x09 and 0x0b
 &i2c10 {
 	status = "okay";
-
 	// i2cdetect shows 0x09, 0x0b
+
+	/* Renesas ISL9238 @ 0x09 ? */
+	// https://www.renesas.com/en/document/dst/isl9238-datasheet
 
 	battery@b {
 		compatible = "sbs,sbs-battery";
@@ -411,6 +438,13 @@
 	};
 
 	// i2cdetect shows 0x0d
+};
+
+// IC14 -- has EMEC @ 0x2c
+&i2c13 {
+	status = "okay";
+
+	// i2cdetect shows ???
 };
 
 // \\_SB.IC15 -- has SAM060B / ECTC on 0x62 with interrupt
