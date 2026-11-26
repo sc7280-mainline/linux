@@ -316,8 +316,7 @@
 };
 
 &gpu_zap_shader {
-	firmware-name = "qcom/sc7280/galaxybook2go/a660_zap.mbn";
-	//firmware-name = "qcom/sc7280/galaxybook2go/qcdxkmsuc7280.mbn";
+	firmware-name = "qcom/sc7280/Samsung/galaxy-book2-go/qcdxkmsuc7280.mbn";
 };
 
 // based on EmuEC.sys
@@ -458,7 +457,7 @@
 &ipa {
 	qcom,gsi-loader = "self";
 	memory-region = <&ipa_fw_mem>;
-	firmware-name = "qcom/sc7280/galaxybook2go/ipa_fws.elf";
+	firmware-name = "qcom/sc7280/Samsung/galaxy-book2-go/ipa_fws.elf";
 
 	status = "okay";
 };
@@ -505,7 +504,6 @@
 		function = "normal";
 		bias-disable;
 		qcom,drive-strength = <PMIC_GPIO_STRENGTH_LOW>;
-		output-low;
 		power-source = <0>;
 	};
 
@@ -514,7 +512,6 @@
 		function = "func1";
 		bias-disable;
 		qcom,drive-strength = <PMIC_GPIO_STRENGTH_LOW>;
-		output-low;
 		power-source = <0>;
 	};
 };
@@ -562,28 +559,25 @@
 };
 
 &remoteproc_adsp {
-	firmware-name = "qcom/sc7280/galaxybook2go/adsp.mbn";
-	//firmware-name = "qcom/sc7280/galaxybook2go/qcadsp7280.mbn";
+	firmware-name = "qcom/sc7280/Samsung/galaxy-book2-go/qcadsp7280.mbn";
 
 	status = "okay";
 };
 
 &remoteproc_cdsp {
-	firmware-name = "qcom/sc7280/galaxybook2go/cdsp.mbn";
-	//firmware-name = "qcom/sc7280/galaxybook2go/qccdsp7280.mbn";
+	firmware-name = "qcom/sc7280/Samsung/galaxy-book2-go/qccdsp7280.mbn";
 
 	status = "okay";
 };
 
 &remoteproc_mpss {
-	firmware-name = "qcom/sc7280/galaxybook2go/modem.mbn";
-	//firmware-name = "qcom/sc7280/galaxybook2go/qcmpss7280.mbn";
+	firmware-name = "qcom/sc7280/Samsung/galaxy-book2-go/qcmpss7280.mbn";
 
 	status = "okay";
 };
 
 &remoteproc_wpss {
-	firmware-name = "qcom/sc7280/galaxybook2go/wpss.mbn";
+	firmware-name = "qcom/sc7280/Samsung/galaxy-book2-go/wpss.mbn";
 
 	status = "okay";
 };
@@ -667,7 +661,7 @@
 	};
 
 	hid_touchpad_default: hid-touchpad-default-state {
-		pins = "gpio61";
+		pins = "gpio51";
 		function = "gpio";
 		drive-strength = <2>;
 		bias-pull-up;
@@ -702,11 +696,14 @@
 };
 
 &uart7 {
-	/delete-property/interrupts;
+	/delete-property/ interrupts;
 	interrupts-extended = <&intc GIC_SPI 608 IRQ_TYPE_LEVEL_HIGH>,
 			      <&tlmm 31 IRQ_TYPE_EDGE_FALLING>;
 
-	pinctrl-1 = <&qup_uart7_sleep_cts>, <&qup_uart7_sleep_rts>, <&qup_uart7_sleep_tx>, <&qup_uart7_sleep_rx>;
+	pinctrl-1 = <&qup_uart7_sleep_cts>,
+		    <&qup_uart7_sleep_rts>,
+		    <&qup_uart7_sleep_tx>,
+		    <&qup_uart7_sleep_rx>;
 	pinctrl-names = "default", "sleep";
 
 	status = "okay";
@@ -771,15 +768,14 @@
 };
 
 &usb_1_qmpphy {
-	vdda-phy-supply = <&vreg_l6b_1p2>;
-	vdda-pll-supply = <&vreg_l1b_0p8>;
+	vdda-phy-supply = <&vreg_l1b_0p8>;
+	vdda-pll-supply = <&vreg_l6b_1p2>;
 
 	status = "okay";
 };
 
 &venus {
-	firmware-name = "qcom/sc7280/galaxybook2go/venus.mbn";
-	//firmware-name = "qcom/sc7280/galaxybook2go/qcvss7280.mbn";
+	firmware-name = "qcom/sc7280/Samsung/galaxy-book2-go/qcvss7280.mbn";
 
 	status = "okay";
 };
