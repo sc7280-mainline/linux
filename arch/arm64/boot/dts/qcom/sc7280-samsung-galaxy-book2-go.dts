@@ -371,7 +371,7 @@
 &i2c3 {
 	status = "okay";
 
-	// i2cdetect shows ???
+	// i2cdetect shows 0x31, 0x32, 0x33, 0x34, 0x49
 
 	/* Samsung S2MM006 PDIC @ 0x33 ? */
 };
@@ -390,7 +390,7 @@
 &i2c8 {
 	status = "okay";
 
-	// i2cdetect shows ???
+	// i2cdetect shows 0x10
 
 	/* Parade PS8743B @ 0x10 ? */
 };
@@ -443,7 +443,7 @@
 &i2c13 {
 	status = "okay";
 
-	// i2cdetect shows ???
+	// i2cdetect shows nothing
 };
 
 // \\_SB.IC15 -- has SAM060B / ECTC on 0x62 with interrupt
